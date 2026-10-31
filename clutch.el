@@ -55,6 +55,7 @@
 (require 'clutch-edit)
 (require 'clutch-result)
 (require 'clutch-er)
+(require 'clutch-result-kill)
 
 ;;;; Customization
 

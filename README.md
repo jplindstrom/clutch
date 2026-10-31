@@ -51,7 +51,7 @@ For MySQL, PostgreSQL, MongoDB, Redis, or JDBC, see [Installation Details](#inst
 - **Completion and object browsing:** Complete tables, schemas, and columns (including subqueries and aliases), jump to definitions and DDL (`C-c C-j` / `C-c C-d` / `C-c C-o`), follow foreign keys, and compare table definitions across connections in Ediff ([object workflow](docs/interactive-client.md#compare-table-definitions)).
 - **ER view and manual relations:** Inspect incoming and outgoing foreign keys in an interactive table overview, and record extra relations in a Git-friendly JSON file ([ER guide](docs/interactive-client.md#er-view-clutch-er-mode-key-bindings)).
 - **Query plans:** View PostgreSQL, MySQL, and SQLite execution plans as a tree with per-step cost or `EXPLAIN ANALYZE` timing bars (`E` in `C-c ?`).
-- **Copy and export:** Copy cells or rectangles as TSV, CSV, Org tables, `INSERT`, or `UPDATE`, or export full query/grid results to CSV or TSV files (streaming in a single query on JDBC and current native MySQL/PostgreSQL drivers).
+- **Copy and export:** Copy cells or rectangles as TSV, CSV, Org tables, `INSERT`, or `UPDATE`, copy the current cell with `M-w` (`C-u M-w` for the stored value), or export full query/grid results to CSV or TSV files (streaming in a single query on JDBC and current native MySQL/PostgreSQL drivers).
 - **Transactions and transports:** Manage auto-commit, commit, and rollback across consoles and result buffers, store credentials in `pass` or `.authinfo.gpg`, and tunnel over `~/.ssh/config` or TRAMP.
 - **Native or JDBC backends:** Use pure-Elisp protocol packages where available, or the Java 17+ [clutch-jdbc-agent](https://github.com/LuciusChen/clutch-jdbc-agent) for JDBC databases.
 
