@@ -101,6 +101,7 @@ Run `M-x clutch-export-query` (or `C-c ? e`) to export one read-only `SELECT` (i
 | `C-c C-k` | Discard staged change at point |
 | `c` | Copy menu (TSV / CSV / Org table / `INSERT` / `UPDATE`; `-a` copies all rows and columns, `-r` refines selection, `-h` toggles headers) |
 | `k` | Copy SQL, table metadata, and result sample as Markdown for an external agent |
+| `M-w` | Copy the cell at point as displayed (JSON pretty printed); `C-u M-w` copies the value as the database returned it. With an active region, copy the region |
 | `v` | Open full cell value viewer (JSON / XML / BLOB auto-detected) |
 | `\|` | Pipe current cell through a shell command |
 | `e` | Export menu (CSV / TSV / `INSERT` / `UPDATE`; `-h` headers, `-f` Clipboard vs File) |
@@ -115,7 +116,7 @@ Run `M-x clutch-export-query` (or `C-c ? e`) to export one read-only `SELECT` (i
 - **Previews:** `v` opens the full value in a buffer. Set `clutch-cell-preview-style` to `child-frame` for an automatic formatted popup on truncated cells after `clutch-cell-preview-delay` (bounded by `clutch-cell-preview-max-size`); moving away dismisses it immediately. Short JSON/XML cells also get lightweight inline highlighting.
 - **Staged status & preview SQL:** The footer places transaction state and staged counts (`E-<n>`, `D-<n>`, `I-<n>`) first. In `C-c ?`, press `x` (Preview SQL) to inspect staged DML or the active query, and copy or save pending SQL from the Edit group. When a query has no safe row identity, the footer notes `Update/delete unavailable` (row-identity rules and CTE limits are in [Row-editing boundaries](user-guide.md#row-editing-boundaries)).
 - **Schema/namespace safety:** Each result remembers the database, schema, and search path it ran under. If the session later switches elsewhere (or an automatic reconnect lands on a different path), staging, submitting, paging, counting, and full export refuse until you switch back or rerun (`g`).
-- **Copy vs Export (`c` / `e`):** `c` operates on the current cell or region (normal or rectangular `C-x SPC`). The copy menu's `-a` (All rows and columns) copies every displayed row and visible column of the loaded page, ignoring the region; combined with `-r` it starts refinement from all cells without needing a region. `e` always exports all rows (fetching all pages on pageable queries, ignoring any `/` filter, and streaming in one query for CSV/TSV files on JDBC and recent native MySQL/PostgreSQL drivers). File exports write in ~1 MB chunks to a temp file and atomically replace the destination on success (preserving symlinks; `.gz` and similar filename transforms run in memory after encoding). If an `INSERT` selection includes a computed column or ambiguous table, `MY_TABLE` is used as a placeholder target.
+- **Copy vs Export (`c` / `e`):** `c` operates on the current cell or region (normal or rectangular `C-x SPC`). The copy menu's `-a` (All rows and columns) copies every displayed row and visible column of the loaded page, ignoring the region; combined with `-r` it starts refinement from all cells without needing a region. `M-w` copies the cell at point as the grid shows it (with `clutch-number-format` and column displayers applied, never truncated); a NULL cell copies an empty string and says so, and `<generated>`, `<default>` and `<BLOB>` copy their marker text. `C-u M-w` copies the value as the database returned it instead, and refuses an incomplete JDBC preview. It is defined in `clutch-result-kill.el`. `e` always exports all rows (fetching all pages on pageable queries, ignoring any `/` filter, and streaming in one query for CSV/TSV files on JDBC and recent native MySQL/PostgreSQL drivers). File exports write in ~1 MB chunks to a temp file and atomically replace the destination on success (preserving symlinks; `.gz` and similar filename transforms run in memory after encoding). If an `INSERT` selection includes a computed column or ambiguous table, `MY_TABLE` is used as a placeholder target.
 
 ### CSV and TSV formatting conventions
 
@@ -223,6 +224,7 @@ To exclude specific rows or columns before copying or aggregating, select a regi
 | `C-c C-k` | Discard staged change at field |
 | `C-c C-m` / `C-c C-u` / `C-c C-a` | Commit / roll back / toggle auto-commit |
 | `I` | Clone current record into a prefilled insert form |
+| `M-w` | Copy the value of the field at point (from any part of its line); `C-u M-w` copies the stored value. With an active region, copy the region |
 | `v` | Inspect field value (JSON / XML / BLOB) |
 | `g` | Refresh |
 | `q` | Quit |

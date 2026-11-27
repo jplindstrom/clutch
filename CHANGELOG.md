@@ -4,6 +4,8 @@
 
 - Added `-a` (All rows and columns) to the copy menu: copies every displayed row and visible column, ignoring the region. Works with `-r` and `-h`.
 
+- `M-w` in a result or record buffer copies the cell at point as displayed, with JSON pretty printed, and `C-u M-w` copies the value as the database returned it. A NULL cell copies an empty string. With an active region, `M-w` copies the region as before.
+
 ### 2026-07-06
 
 - Added `clutch-connect-using-file`, which enables `clutch-mode` and connects using the `clutch-connection-alist` profile named after the visited file's base name, or after a `-- clutch: NAME` comment line in the buffer when one is present (which takes precedence). Invoking it again while the buffer already has a live connection disconnects instead of reconnecting.
